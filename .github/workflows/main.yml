@@ -1,0 +1,30 @@
+name: Bundle Power BI Report Author CLI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bundle:
+    runs-on: windows-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install CLI locally
+        run: |
+          mkdir pbi-cli-bundle
+          cd pbi-cli-bundle
+          npm init -y
+          npm install @microsoft/powerbi-report-authoring-cli@latest
+
+      - name: Archive bundle
+        run: |
+          Compress-Archive -Path pbi-cli-bundle\* -DestinationPath pbi-cli-windows.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pbi-cli-windows
+          path: pbi-cli-windows.zip
